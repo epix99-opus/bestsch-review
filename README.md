@@ -6,7 +6,7 @@
 
 推送 `main` 或 `feat/BS-P1-pipeline` 后，由 `.github/workflows/pages.yml` 自动部署 `site/`：
 
-**https://epix99-opus.github.io/BestSch/bestsch/**
+**https://epix99-opus.github.io/bestsch-review/bestsch/**（公开仓 [`bestsch-review`](https://github.com/epix99-opus/bestsch-review)）
 
 ## 本地预览
 
