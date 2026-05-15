@@ -118,6 +118,49 @@ main {
   color: var(--ok);
 }
 
+.badge.warn {
+  border-color: #854d0e;
+  color: var(--warn);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table-wrap tr.tier-selected td:nth-child(2) {
+  color: var(--ok);
+}
+
+.table-wrap tr.tier-rejected td:nth-child(2) {
+  color: var(--draft);
+}
+
+.json-block {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  max-height: 360px;
+}
+
 section {
   margin-bottom: 2.5rem;
   scroll-margin-top: 1rem;

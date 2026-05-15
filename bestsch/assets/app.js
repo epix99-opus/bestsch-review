@@ -27,6 +27,7 @@ const COMMANDS = [
   "pnpm dev -- collect --mission cama-poc-001 --topic agent-harness",
   "pnpm dev -- brief --mission cama-poc-001",
   "pnpm dev -- export cama --mission cama-poc-001",
+  "pnpm dev -- score-v2 --mission cama-poc-001 --format table",
 ];
 
 function pipelineRoot() {
@@ -150,10 +151,39 @@ function setupTabs() {
   });
 }
 
+async function loadSamples() {
+  const humanEl = document.getElementById("human-table");
+  const agentEl = document.getElementById("agent-json");
+  const v2El = document.getElementById("v2-json");
+  if (!humanEl || !agentEl || !v2El) return;
+
+  try {
+    const [scored, cama, v2] = await Promise.all([
+      fetch("assets/samples/scored-table.json").then((r) => r.json()),
+      fetch("assets/samples/cama-export.json").then((r) => r.json()),
+      fetch("assets/samples/rating-v2.json").then((r) => r.json()),
+    ]);
+
+    const rows = scored.items ?? [];
+    humanEl.innerHTML = `<table><thead><tr><th>ID</th><th>Tier</th><th>Rel</th><th>Layer</th><th>Title</th><th>Source</th></tr></thead><tbody>${rows
+      .map(
+        (e) =>
+          `<tr class="tier-${e.tier}"><td>${e.id}</td><td>${e.tier}</td><td>${e.relevance}</td><td>${e.layer}</td><td>${e.title}</td><td>${e.sourceName}</td></tr>`,
+      )
+      .join("")}</tbody></table>`;
+
+    agentEl.textContent = JSON.stringify(cama, null, 2);
+    v2El.textContent = JSON.stringify(v2, null, 2);
+  } catch (err) {
+    humanEl.textContent = `样例加载失败: ${err}`;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderPipeline();
   renderRtm();
   renderCommands();
   setupNav();
   setupTabs();
+  loadSamples();
 });

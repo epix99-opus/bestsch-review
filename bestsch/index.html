@@ -17,12 +17,14 @@
         <h1>BestSch</h1>
         <p class="sub">CAMA 信源组件 · P1 评审</p>
         <a href="#overview" class="active">总览</a>
+        <a href="#dual-user">双用户</a>
         <a href="#milestones">里程碑</a>
         <a href="#pipeline">流水线</a>
         <a href="#scoring">评分机制</a>
         <a href="#agents">多 Agent</a>
         <a href="#rtm">需求矩阵</a>
         <a href="#cli">CLI 演示</a>
+        <a href="#v2">第二版</a>
         <a href="#deploy">公网地址</a>
         <a href="https://github.com/epix99-opus/BestSch" target="_blank" rel="noopener"
           >GitHub 仓库 ↗</a
@@ -30,18 +32,42 @@
       </nav>
       <main>
         <header class="hero" id="overview">
-          <h2>BestSch 正式产品 — 已完成部分评审</h2>
+          <h2>BestSch 初版（v1 / P1）— 多 Agent 评审后交付</h2>
           <p>
-            独立组件：信源发现 → 评分甄别 → 主题采集 → 简报 → CAMA 导出。参照 khazix/aihot
-            精选池语义；双用户（人类表格审阅 / Agent JSON 流水线）。
+            <strong>产品接口是 CLI + 落盘 JSON/Markdown</strong>，本页用于验收与演示。人类用表格简报；Agent 用
+            <code>export cama</code>。单一静态页<strong>不是</strong>双用户最优解，见
+            <code>docs/DELIVERY-V1.md</code>。
           </p>
           <div class="badges">
-            <span class="badge ok">分支 feat/BS-P1-pipeline</span>
-            <span class="badge ok">pnpm verify 8 tests</span>
-            <span class="badge">v0.2.0</span>
-            <span class="badge">CLI + JSON（无 MCP）</span>
+            <span class="badge ok">多 Agent 评审已落盘</span>
+            <span class="badge ok">pnpm verify</span>
+            <span class="badge">v1.0 交付</span>
+            <span class="badge warn">v2 五维评级开发中</span>
           </div>
         </header>
+
+        <section id="dual-user">
+          <h3>双用户交付面（v1.1）</h3>
+          <p style="font-size: 0.9rem; color: var(--muted)">
+            样例数据（非实时 Mission）。生产环境请在本机跑 CLI 生成 <code>data/</code> 产物。
+          </p>
+          <div data-tab-group class="dual-tabs">
+            <div class="tabs">
+              <button type="button" class="tab active">Human · 表格</button>
+              <button type="button" class="tab">Agent · JSON</button>
+              <button type="button" class="tab">v2 · 五维</button>
+            </div>
+            <div class="panel active" id="panel-human">
+              <div class="table-wrap" id="human-table"></div>
+            </div>
+            <div class="panel" id="panel-agent">
+              <pre class="json-block" id="agent-json"></pre>
+            </div>
+            <div class="panel" id="panel-v2">
+              <pre class="json-block" id="v2-json"></pre>
+            </div>
+          </div>
+        </section>
 
         <section id="milestones">
           <h3>里程碑 M0–M4</h3>
@@ -167,6 +193,29 @@
             在仓库根目录执行；需先 <code>pnpm install</code> 与可选 <code>GITHUB_TOKEN</code>。
           </p>
           <div id="commands"></div>
+        </section>
+
+        <section id="v2">
+          <h3>第二版（v2 已启动）</h3>
+          <p style="font-size: 0.9rem">
+            五维评级：主题=用户意图、信源 T 级、方法、工具链、结果。详见
+            <code>docs/PRODUCT-V2.md</code> 与
+            <code>docs/第二版讨论过程记录.md</code>。
+          </p>
+          <div class="cards">
+            <div class="card">
+              <strong>V2-0</strong>
+              <span>domain/rating-v2 · intent · bridge</span>
+            </div>
+            <div class="card">
+              <strong>CLI</strong>
+              <span><code>score-v2</code>（P1 桥接）</span>
+            </div>
+            <div class="card">
+              <strong>RTM-V2</strong>
+              <span>execution/traceability/RTM-V2.md</span>
+            </div>
+          </div>
         </section>
 
         <section id="deploy">

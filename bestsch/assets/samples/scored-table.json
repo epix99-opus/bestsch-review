@@ -1,0 +1,30 @@
+{
+  "missionId": "cama-poc-001",
+  "note": "Illustrative v1 sample for review site (not live data)",
+  "items": [
+    {
+      "id": "aihot-1",
+      "tier": "selected",
+      "relevance": 88,
+      "layer": "signal",
+      "title": "Multi-agent harness patterns in 2026",
+      "sourceName": "AI HOT"
+    },
+    {
+      "id": "gh-99",
+      "tier": "candidate",
+      "relevance": 72,
+      "layer": "source",
+      "title": "org/agent-harness-kit",
+      "sourceName": "GitHub"
+    },
+    {
+      "id": "aihot-2",
+      "tier": "rejected",
+      "relevance": 42,
+      "layer": "signal",
+      "title": "Generic AI hype roundup",
+      "sourceName": "AI HOT"
+    }
+  ]
+}

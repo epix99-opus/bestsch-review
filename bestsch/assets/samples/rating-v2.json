@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "2.0",
+  "note": "Illustrative v2 bridge output",
+  "ratings": [
+    {
+      "entryId": "aihot-1",
+      "grade": "A",
+      "totalScore": 84.2,
+      "scores": { "topic": 18, "source": 11, "method": 14, "tool": 18, "result": 16 },
+      "userIntent": {
+        "query": "agent harness",
+        "taskType": "research",
+        "coreTask": "agent harness"
+      }
+    }
+  ]
+}

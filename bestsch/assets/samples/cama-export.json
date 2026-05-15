@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "component": "bestsch",
+  "missionId": "cama-poc-001",
+  "generatedAt": "2026-05-15T12:00:00.000Z",
+  "brief": {
+    "summary": "2 selected, 1 candidate from agent-harness topic",
+    "selectedCount": 2,
+    "candidateCount": 1
+  },
+  "entries": [
+    {
+      "id": "aihot-1",
+      "tier": "selected",
+      "relevance": 88,
+      "title": "Multi-agent harness patterns in 2026",
+      "url": "https://example.com/news",
+      "layer": "signal",
+      "sourceName": "AI HOT"
+    }
+  ],
+  "traceabilityRefs": ["BS-P1-REQ-005"]
+}
