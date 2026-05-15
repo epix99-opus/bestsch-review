@@ -1,0 +1,2 @@
+Copy BestSch/site/bestsch/ → yolo-wiki/public/bestsch/
+Then deploy yolo-wiki to Cloudflare Pages → https://yolo.wiki/bestsch/

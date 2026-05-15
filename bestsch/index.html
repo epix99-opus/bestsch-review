@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BestSch — P1 评审看板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <nav>
+        <h1>BestSch</h1>
+        <p class="sub">CAMA 信源组件 · P1 评审</p>
+        <a href="#overview" class="active">总览</a>
+        <a href="#milestones">里程碑</a>
+        <a href="#pipeline">流水线</a>
+        <a href="#scoring">评分机制</a>
+        <a href="#agents">多 Agent</a>
+        <a href="#rtm">需求矩阵</a>
+        <a href="#cli">CLI 演示</a>
+        <a href="#deploy">公网地址</a>
+        <a href="https://github.com/epix99-opus/BestSch" target="_blank" rel="noopener"
+          >GitHub 仓库 ↗</a
+        >
+      </nav>
+      <main>
+        <header class="hero" id="overview">
+          <h2>BestSch 正式产品 — 已完成部分评审</h2>
+          <p>
+            独立组件：信源发现 → 评分甄别 → 主题采集 → 简报 → CAMA 导出。参照 khazix/aihot
+            精选池语义；双用户（人类表格审阅 / Agent JSON 流水线）。
+          </p>
+          <div class="badges">
+            <span class="badge ok">分支 feat/BS-P1-pipeline</span>
+            <span class="badge ok">pnpm verify 8 tests</span>
+            <span class="badge">v0.2.0</span>
+            <span class="badge">CLI + JSON（无 MCP）</span>
+          </div>
+        </header>
+
+        <section id="milestones">
+          <h3>里程碑 M0–M4</h3>
+          <div class="cards">
+            <div class="card">
+              <strong>M0 基线</strong>
+              <span>合并 P0 雷达 / RTM；RTM-P1</span>
+            </div>
+            <div class="card">
+              <strong>M1 领域 + 评分</strong>
+              <span>domain/ scoring/ 单测</span>
+            </div>
+            <div class="card">
+              <strong>M2 适配器</strong>
+              <span>aihot + github · ingest</span>
+            </div>
+            <div class="card">
+              <strong>M3 流水线</strong>
+              <span>score · collect · brief · export cama</span>
+            </div>
+            <div class="card">
+              <strong>M4 文档</strong>
+              <span>PRODUCT v0.2 · ARCHITECTURE · SCORING</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="pipeline">
+          <h3>八阶段流水线（点击阶段查看）</h3>
+          <div class="pipeline" id="pipeline-stages"></div>
+          <div id="stage-detail" class="stage-detail"></div>
+        </section>
+
+        <section id="scoring">
+          <h3>评分机制（对照 aihot）</h3>
+          <div data-tab-group>
+            <div class="tabs">
+              <button type="button" class="tab active" data-tab="0">对照表</button>
+              <button type="button" class="tab" data-tab="1">信源分层</button>
+            </div>
+            <div class="panel active">
+              <table>
+                <thead>
+                  <tr>
+                    <th>aihot</th>
+                    <th>BestSch</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>aiRelevance ≥ 60</code></td>
+                    <td><code>relevanceThreshold: 60</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>aiSelected</code> 精选池</td>
+                    <td><code>tier: selected</code></td>
+                  </tr>
+                  <tr>
+                    <td>URL 聚类去重</td>
+                    <td><code>clusterId</code> + <code>canonicalId</code></td>
+                  </tr>
+                  <tr>
+                    <td>默认 <code>mode=selected</code></td>
+                    <td>Mission <code>defaultMode: selected</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel">
+              <div class="layer-bar" title="权重示意">
+                <span style="background: #64748b"></span>
+                <span style="background: #3b82f6"></span>
+                <span style="background: #8b5cf6"></span>
+                <span style="background: #ec4899"></span>
+                <span style="background: #34d399"></span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--muted)">
+                Signal → Source → Authority → Method → Local（Signal 不得单独锁定架构）
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="agents">
+          <h3>多 Agent 协作</h3>
+          <div class="cards">
+            <div class="card">
+              <strong>Cursor</strong>
+              <span>feat/BS-P1-pipeline · 实现与集成</span>
+            </div>
+            <div class="card">
+              <strong>Hermes</strong>
+              <span>feat/BS-P0-radar · research/</span>
+            </div>
+            <div class="card">
+              <strong>Codex</strong>
+              <span>feat/BS-P0-trace · RTM / QA</span>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem">
+            共享契约：<code>execution/agent-collaboration/</code> · 并行 worktree 隔离
+          </p>
+        </section>
+
+        <section id="rtm">
+          <h3>RTM-P1 需求矩阵</h3>
+          <table id="rtm-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Requirement</th>
+                <th>Module</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section id="cli">
+          <h3>CLI 演示命令（可复制）</h3>
+          <p style="font-size: 0.85rem; color: var(--muted)">
+            在仓库根目录执行；需先 <code>pnpm install</code> 与可选 <code>GITHUB_TOKEN</code>。
+          </p>
+          <div id="commands"></div>
+        </section>
+
+        <section id="deploy">
+          <h3>公网评审地址</h3>
+          <p style="font-size: 0.9rem">
+            主站（GitHub Pages）：<a id="pages-url" href="https://epix99-opus.github.io/BestSch/bestsch/"
+              ><strong>epix99-opus.github.io/BestSch/bestsch/</strong></a
+            >
+            · 可选镜像：<strong>yolo.wiki/bestsch/</strong>
+          </p>
+          <div class="cmd-block">
+            <pre># 本地预览
+pnpm site:preview
+# → http://localhost:4321/bestsch/</pre>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--muted)">
+            详见仓库 <code>site/README.md</code>。
+          </p>
+        </section>
+
+        <footer class="footer">
+          BestSch · CAMA 子项目 · 评审页生成于 2026-05-15 · 信源层：Local（本仓实现）+
+          Authority（aihot OpenAPI 公开字段）
+        </footer>
+      </main>
+    </div>
+    <script src="assets/app.js" type="module"></script>
+  </body>
+</html>
